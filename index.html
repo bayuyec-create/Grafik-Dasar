@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografik: Bikin Data 'Bicara'</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #118AB2;
+        }
+        .flow-step {
+            transition: all 0.3s ease;
+        }
+        .flow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .small-chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+        .funnel-segment {
+            clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 15% 100%);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-100" style="background-color: #F8F9FA;">
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4" style="color: #073B4C;">
+                Bikin Data 'Bicara'
+            </h1>
+            <p class="text-xl md:text-2xl font-light" style="color: #118AB2;">
+                Panduan Grafik Excel yang Asyik untuk Pemula
+            </p>
+        </header>
+
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-4" style="color: #073B4C;">Apa Itu Grafik?</h2>
+                <p class="text-lg text-gray-700 text-center max-w-3xl mx-auto">
+                    Seringkali kita punya banyak angka yang bikin pusing. Grafik (atau <i>Chart</i>) adalah cara luar biasa untuk mengubah angka-angka membosankan itu menjadi cerita visual yang cantik dan mudah dipahami. Anggap saja ini cara kita "mendandani" data agar mereka bisa bercerita!
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8" style="color: #073B4C;">
+                Kenalan Sama Tiga "Sahabat" Utama Anda
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center">
+                    <span class="text-5xl mb-4">📊</span>
+                    <h3 class="text-2xl font-bold mb-2" style="color: #118AB2;">Grafik Batang</h3>
+                    <p class="text-gray-700">
+                        Untuk <strong class="font-semibold">membandingkan</strong> satu hal dengan hal lainnya. Siapa yang paling tinggi?
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center">
+                    <span class="text-5xl mb-4">📈</span>
+                    <h3 class="text-2xl font-bold mb-2" style="color: #06D6A0;">Grafik Garis</h3>
+                    <p class="text-gray-700">
+                        Untuk melihat <strong class="font-semibold">tren</strong> atau perubahan dari waktu ke waktu. Naik atau turun?
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center">
+                    <span class="text-5xl mb-4">🍕</span>
+                    <h3 class="text-2xl font-bold mb-2" style="color: #FFD166;">Grafik Lingkaran</h3>
+                    <p class="text-gray-700">
+                        Untuk menunjukkan <strong class="font-semibold">proporsi</strong> atau "jatah" dari satu keseluruhan (100%).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: #118AB2;">1. Grafik Batang (Bar/Column Chart)</h3>
+                        <p class="text-gray-700 mb-4">
+                            Gunakan ini saat Anda ingin <strong class="font-semibold">membandingkan</strong> nilai. Misalnya, membandingkan penjualan antara beberapa produk. Dalam contoh ini, jelas terlihat bahwa Produk B adalah yang paling laku, sementara Produk A paling sedikit.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li><strong>Kasus Nyata:</strong> Membandingkan total penjualan bulanan antara 3 cabang toko Anda untuk melihat cabang mana yang performanya paling bagus.</li>
+                         </ul>
+                     </div>
+                     <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="md:order-2">
+                        <h3 class="text-2xl font-bold mb-3" style="color: #06D6A0;">2. Grafik Garis (Line Chart)</h3>
+                        <p class="text-gray-700 mb-4">
+                            Ini adalah pilihan terbaik untuk melihat <strong class="font-semibold">tren</strong> dari waktu ke waktu. Anda bisa langsung melihat naik-turunnya data. Di sini, kita melihat penjualan sempat turun di bulan Maret tapi kemudian naik drastis di bulan April.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li><strong>Kasus Nyata:</strong> Memantau jumlah pengunjung website harian Anda selama sebulan untuk melihat apakah ada pola atau tren kenaikan.</li>
+                         </ul>
+                     </div>
+                     <div class="chart-container md:order-1">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3" style="color: #FFD166;">3. Grafik Lingkaran (Pie Chart)</h3>
+                        <p class="text-gray-700 mb-4">
+                            Gunakan ini untuk menunjukkan <strong class="font-semibold">proporsi</strong>, atau seberapa besar "potongan kue" dari masing-masing bagian. Sangat jelas bahwa "Makan" adalah porsi pengeluaran terbesar.
+                        </p>
+                       <ul class="list-disc list-inside text-gray-700 space-y-1 mb-4">
+                           <li><strong>Kasus Nyata:</strong> Hasil survei pelanggan "Dari mana Anda tahu toko kami?" (Misal: 50% dari Instagram, 30% dari teman, 20% dari Google).</li>
+                       </ul>
+                        <p class="text-sm text-gray-600 p-3 rounded-lg" style="background-color: #FFF8E1;">
+                            <strong style="color: #FFA000;">Peringatan kecil:</strong> Grafik ini paling bagus untuk perbandingan sederhana (di bawah 6 potongan). Jika terlalu banyak, akan sulit dibaca!
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8" style="color: #073B4C;">
+                Cara Membuatnya di Excel (Gampang, Kok!)
+            </h2>
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-4">
+                
+                <div class="flow-step bg-white rounded-lg shadow-md p-4 text-center w-full md:w-1/5">
+                    <div class="text-3xl font-bold mb-2" style="color: #118AB2;">1</div>
+                    <h4 class="text-lg font-semibold">Siapkan Data</h4>
+                    <p class="text-sm text-gray-600">Buat tabel rapi dengan judul kolom.</p>
+                </div>
+                
+                <div class="flow-arrow block md:hidden">&darr;</div>
+                <div class="flow-arrow hidden md:block">&rarr;</div>
+
+                <div class="flow-step bg-white rounded-lg shadow-md p-4 text-center w-full md:w-1/5">
+                    <div class="text-3xl font-bold mb-2" style="color: #118AB2;">2</div>
+                    <h4 class="text-lg font-semibold">"Blok" Data</h4>
+                    <p class="text-sm text-gray-600">Pilih semua data, termasuk judulnya.</p>
+                </div>
+
+                <div class="flow-arrow block md:hidden">&darr;</div>
+                <div class="flow-arrow hidden md:block">&rarr;</div>
+
+                <div class="flow-step bg-white rounded-lg shadow-md p-4 text-center w-full md:w-1/5">
+                    <div class="text-3xl font-bold mb-2" style="color: #118AB2;">3</div>
+                    <h4 class="text-lg font-semibold">Pergi ke "Insert"</h4>
+                    <p class="text-sm text-gray-600">Klik menu "Insert" di bagian atas.</p>
+                </div>
+
+                <div class="flow-arrow block md:hidden">&darr;</div>
+                <div class="flow-arrow hidden md:block">&rarr;</div>
+
+                <div class="flow-step bg-white rounded-lg shadow-md p-4 text-center w-full md:w-1/5">
+                    <div class="text-3xl font-bold mb-2" style="color: #118AB2;">4</div>
+                    <h4 class="text-lg font-semibold">Pilih Grafik</h4>
+                    <p class="text-sm text-gray-600">Klik ikon grafik yang Anda inginkan.</p>
+                </div>
+                
+                <div class="flow-arrow block md:hidden">&darr;</div>
+                <div class="flow-arrow hidden md:block">&rarr;</div>
+
+                <div class="flow-step bg-white rounded-lg shadow-md p-4 text-center w-full md:w-1/5" style="border: 2px solid #06D6A0;">
+                    <div class="text-3xl font-bold mb-2" style="color: #06D6A0;">5</div>
+                    <h4 class="text-lg font-semibold">Sim Salabim!</h4>
+                    <p class="text-sm text-gray-600">Grafik Anda langsung muncul! ✨</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8" style="color: #073B4C;">
+                Grafik Lainnya (Untuk Nanti!)
+            </h2>
+            <p class="text-lg text-gray-700 text-center max-w-3xl mx-auto mb-8">
+                Setelah Anda nyaman dengan 3 sahabat utama, Excel masih punya banyak alat canggih lainnya. Ini beberapa di antaranya:
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #118AB2;">4. Grafik Area (Area Chart)</h3>
+                    <p class="text-gray-700 mb-4">
+                        Mirip grafik Garis, tapi <strong class="font-semibold">menekankan volume</strong>. Bagus untuk melihat kontribusi total dari waktu ke waktu.
+                    </p>
+                   <p class="text-gray-700 mb-4 mt-2 text-sm p-3 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                       <strong>Kasus Nyata:</strong> Melihat total pendapatan dari dua kategori produk (misal: "Pakaian" vs "Aksesoris") dari bulan ke bulan, untuk melihat mana yang berkontribusi lebih besar terhadap total penjualan.
+                   </p>
+                    <div class="small-chart-container">
+                        <canvas id="areaChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #FF6B6B;">5. Grafik Sebar (Scatter Plot)</h3>
+                    <p class="text-gray-700 mb-4">
+                        Untuk melihat <strong class="font-semibold">hubungan (korelasi)</strong> antara dua data berbeda. Apakah mereka saling berhubungan?
+                    </p>
+                   <p class="text-gray-700 mb-4 mt-2 text-sm p-3 bg-red-50 rounded-lg border-l-4 border-red-400">
+                       <strong>Kasus Nyata:</strong> Mencari tahu apakah ada hubungan antara "biaya iklan bulanan" (Sumbu X) dengan "jumlah penjualan" (Sumbu Y) untuk melihat efektivitas iklan Anda.
+                   </p>
+                    <div class="small-chart-container">
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #073B4C;">6. Grafik Radar (Radar Chart)</h3>
+                    <p class="text-gray-700 mb-4">
+                        Seperti jaring laba-laba. Hebat untuk <strong class="font-semibold">membandingkan performa</strong> di beberapa kategori sekaligus.
+                    </p>
+                   <p class="text-gray-700 mb-4 mt-2 text-sm p-3 bg-gray-50 rounded-lg border-l-4 border-gray-400">
+                       <strong>Kasus Nyata:</strong> Membandingkan ulasan pelanggan untuk 3 hotel berbeda berdasarkan 5 kriteria (Lokasi, Kebersihan, Pelayanan, Harga, Fasilitas).
+                   </p>
+                    <div class="small-chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-center items-center">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #FFD166;">7. Grafik Corong (Funnel Chart)</h3>
+                    <p class="text-gray-700 mb-4 text-center">
+                        Untuk melihat <strong class="font-semibold">penyusutan data</strong> dalam sebuah proses (misal: proses penjualan).
+                    </p>
+                   <p class="text-gray-700 mb-4 text-center mt-2 text-sm p-3 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
+                       <strong>Kasus Nyata:</strong> Menganalisis proses rekrutmen: dari 100 pelamar -> 30 lolos seleksi CV -> 10 lolos wawancara -> 3 diterima.
+                   </p>
+                    <div class="w-full max-w-[250px] space-y-1">
+                        <div class="funnel-segment" style="width: 100%; background-color: #118AB2;">100 Pengunjung</div>
+                        <div class="funnel-segment" style="width: 80%; background-color: #06D6A0; margin-left: auto; margin-right: auto;">50 Klik</div>
+                        <div class="funnel-segment" style="width: 60%; background-color: #FFD166; margin-left: auto; margin-right: auto;">20 Checkout</div>
+                        <div class="funnel-segment" style="width: 40%; background-color: #FF6B6B; margin-left: auto; margin-right: auto;">10 Bayar</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="text-center mt-12">
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-3xl font-bold mb-4" style="color: #073B4C;">Jangan Takut Mencoba!</h2>
+                <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+                    Kunci terbaik untuk belajar Excel adalah <strong class="font-semibold">keberanian untuk "coba-coba"</strong>. Klik saja, lihat apa yang terjadi. Kalau salah? Tenang, ada tombol "Undo" (Ctrl + Z). Selamat bercerita dengan data!
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const chartColors = {
+            blue: '#118AB2',
+            green: '#06D6A0',
+            yellow: '#FFD166',
+            red: '#FF6B6B',
+            darkBlue: '#073B4C'
+        };
+
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        const barChart = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Produk A', 'Produk B', 'Produk C', 'Produk D'],
+                datasets: [{
+                    label: 'Jumlah Penjualan',
+                    data: [50, 85, 72, 60],
+                    backgroundColor: [
+                        'rgba(255, 107, 107, 0.6)', 
+                        'rgba(6, 214, 160, 0.6)',
+                        'rgba(255, 209, 102, 0.6)',
+                        'rgba(17, 138, 178, 0.6)'
+                    ],
+                    borderColor: [
+                        chartColors.red,
+                        chartColors.green,
+                        chartColors.yellow,
+                        chartColors.blue
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                ...tooltipTitleCallback
+            }
+        });
+
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        const lineChart = new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Januari', 'Februari', 'Maret', 'April', 'Mei'],
+                datasets: [{
+                    label: 'Pengunjung Website',
+                    data: [120, 150, 110, 180, 210],
+                    backgroundColor: 'rgba(6, 214, 160, 0.2)',
+                    borderColor: chartColors.green,
+                    borderWidth: 2,
+                    pointBackgroundColor: chartColors.green,
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback
+            }
+        });
+
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        const pieChart = new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Makan (50%)', 'Transportasi (30%)', 'Lainnya (20%)'],
+                datasets: [{
+                    label: 'Persentase Pengeluaran',
+                    data: [50, 30, 20],
+                    backgroundColor: [
+                        chartColors.yellow,
+                        chartColors.blue,
+                        chartColors.red,
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback
+            }
+        });
+
+        const areaCtx = document.getElementById('areaChart').getContext('2d');
+        const areaChart = new Chart(areaCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei'],
+                datasets: [{
+                    label: 'Tim A',
+                    data: [10, 15, 12, 18, 20],
+                    backgroundColor: 'rgba(17, 138, 178, 0.3)',
+                    borderColor: chartColors.blue,
+                    fill: true,
+                    tension: 0.1
+                }, {
+                    label: 'Tim B',
+                    data: [5, 8, 10, 12, 15],
+                    backgroundColor: 'rgba(255, 107, 107, 0.3)',
+                    borderColor: chartColors.red,
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback
+            }
+        });
+
+        const scatterCtx = document.getElementById('scatterChart').getContext('2d');
+        const scatterChart = new Chart(scatterCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Jam Belajar vs Nilai',
+                    data: [
+                        {x: 1, y: 65}, {x: 2, y: 70}, {x: 2.5, y: 72}, {x: 3, y: 80},
+                        {x: 4, y: 85}, {x: 4.5, y: 88}, {x: 5, y: 92}, {x: 1.5, y: 68}
+                    ],
+                    backgroundColor: 'rgba(255, 107, 107, 0.7)',
+                    borderColor: chartColors.red,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Jam Belajar' }
+                    },
+                    y: {
+                        title: { display: true, text: 'Nilai Ujian' }
+                    }
+                },
+                ...tooltipTitleCallback
+            }
+        });
+
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        const radarChart = new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Harga', 'Kualitas', 'Desain', 'Fitur', 'Servis'],
+                datasets: [{
+                    label: 'Produk A',
+                    data: [4, 5, 3, 4, 5],
+                    backgroundColor: 'rgba(17, 138, 178, 0.2)',
+                    borderColor: chartColors.blue,
+                    pointBackgroundColor: chartColors.blue,
+                }, {
+                    label: 'Produk B',
+                    data: [5, 3, 4, 3, 4],
+                    backgroundColor: 'rgba(6, 214, 160, 0.2)',
+                    borderColor: chartColors.green,
+                    pointBackgroundColor: chartColors.green,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 5
+                    }
+                },
+                ...tooltipTitleCallback
+            }
+        });
+    </script>
+</body>
+</html>
+
