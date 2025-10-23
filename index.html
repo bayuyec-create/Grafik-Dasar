@@ -1,11 +1,17 @@
-<!DOCTYPE html>
-<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Infografik: Bikin Data 'Bicara'</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SCRIPT TAMBAHAN UNTUK GRAFIK STOCK (CANDLESTICK) -->
+    <!-- DIUBAH: Menggunakan v2 UMD bundles (browser-compatible) untuk date-fns -->
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.30.0/dist/date_fns.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@2.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.0/dist/chartjs-chart-financial.min.js"></script>
+    <!-- SCRIPT TAMBAHAN BARU UNTUK BOX PLOT -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-box-and-violin-plot@4.0.0/dist/chartjs-chart-box-and-violin-plot.min.js"></script>
+    <!-- AKHIR SCRIPT TAMBAHAN -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -47,6 +53,9 @@
             margin-right: auto;
             height: 250px;
             max-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .funnel-segment {
             clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 15% 100%);
@@ -70,6 +79,7 @@
             </p>
         </header>
 
+        <!-- Bagian Apa Itu Grafik -->
         <section class="mb-12">
             <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
                 <h2 class="text-3xl font-bold text-center mb-4" style="color: #073B4C;">Apa Itu Grafik?</h2>
@@ -79,6 +89,7 @@
             </div>
         </section>
 
+        <!-- Bagian 3 Sahabat Utama -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold text-center mb-8" style="color: #073B4C;">
                 Kenalan Sama Tiga "Sahabat" Utama Anda
@@ -102,7 +113,7 @@
                 </div>
 
                 <div class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center">
-                    <span class="text-5xl mb-4">🍕</span>
+                    <span class="text-5xl mb-4">🥧</span>
                     <h3 class="text-2xl font-bold mb-2" style="color: #FFD166;">Grafik Lingkaran</h3>
                     <p class="text-gray-700">
                         Untuk menunjukkan <strong class="font-semibold">proporsi</strong> atau "jatah" dari satu keseluruhan (100%).
@@ -111,6 +122,7 @@
             </div>
         </section>
 
+        <!-- Bagian Grafik Batang -->
         <section class="mb-12">
             <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
@@ -130,6 +142,7 @@
             </div>
         </section>
         
+        <!-- Bagian Grafik Garis -->
         <section class="mb-12">
             <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
@@ -149,6 +162,7 @@
             </div>
         </section>
         
+        <!-- Bagian Grafik Lingkaran -->
         <section class="mb-12">
             <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
@@ -171,6 +185,7 @@
             </div>
         </section>
 
+        <!-- Bagian Cara Membuat -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold text-center mb-8" style="color: #073B4C;">
                 Cara Membuatnya di Excel (Gampang, Kok!)
@@ -221,6 +236,7 @@
             </div>
         </section>
 
+        <!-- Bagian Grafik Lainnya -->
         <section class="mb-12">
             <h2 class="text-3xl font-bold text-center mb-8" style="color: #073B4C;">
                 Grafik Lainnya (Untuk Nanti!)
@@ -231,6 +247,7 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                 
+                <!-- Grafik Area -->
                 <div class="bg-white rounded-lg shadow-md p-6">
                     <h3 class="text-2xl font-bold mb-3" style="color: #118AB2;">4. Grafik Area (Area Chart)</h3>
                     <p class="text-gray-700 mb-4">
@@ -244,6 +261,7 @@
                     </div>
                 </div>
                 
+                <!-- Grafik Sebar -->
                 <div class="bg-white rounded-lg shadow-md p-6">
                     <h3 class="text-2xl font-bold mb-3" style="color: #FF6B6B;">5. Grafik Sebar (Scatter Plot)</h3>
                     <p class="text-gray-700 mb-4">
@@ -257,19 +275,21 @@
                     </div>
                 </div>
 
+                <!-- Grafik Radar -->
                 <div class="bg-white rounded-lg shadow-md p-6">
                     <h3 class="text-2xl font-bold mb-3" style="color: #073B4C;">6. Grafik Radar (Radar Chart)</h3>
                     <p class="text-gray-700 mb-4">
                         Seperti jaring laba-laba. Hebat untuk <strong class="font-semibold">membandingkan performa</strong> di beberapa kategori sekaligus.
                     </p>
                    <p class="text-gray-700 mb-4 mt-2 text-sm p-3 bg-gray-50 rounded-lg border-l-4 border-gray-400">
-                       <strong>Kasus Nyata:</strong> Membandingkan ulasan pelanggan untuk 2 atau lebih produk berbeda berdasarkan 5 kriteria (Servis, Kualitas, Desain, Harga, Fitur).
+                       <strong>Kasus Nyata:</strong> Membandingkan ulasan produk untuk 2 atau lebih yang berbeda berdasarkan kriteria tertentu (Harga, Servis, Fitur, Desain, Kualitas).
                    </p>
                     <div class="small-chart-container">
                         <canvas id="radarChart"></canvas>
                     </div>
                 </div>
 
+                <!-- Grafik Corong -->
                 <div class="bg-white rounded-lg shadow-md p-6 flex flex-col justify-center items-center">
                     <h3 class="text-2xl font-bold mb-3" style="color: #FFD166;">7. Grafik Corong (Funnel Chart)</h3>
                     <p class="text-gray-700 mb-4 text-center">
@@ -279,16 +299,60 @@
                        <strong>Kasus Nyata:</strong> Menganalisis proses rekrutmen: dari 100 pelamar -> 30 lolos seleksi CV -> 10 lolos wawancara -> 3 diterima.
                    </p>
                     <div class="w-full max-w-[250px] space-y-1">
-                        <div class="funnel-segment" style="width: 100%; background-color: #118AB2;">100 Pelamar</div>
-                        <div class="funnel-segment" style="width: 80%; background-color: #06D6A0; margin-left: auto; margin-right: auto;">30 Lolos CV</div>
-                        <div class="funnel-segment" style="width: 60%; background-color: #FFD166; margin-left: auto; margin-right: auto;">10 Lolos Wawancara</div>
-                        <div class="funnel-segment" style="width: 40%; background-color: #FF6B6B; margin-left: auto; margin-right: auto;">3 Diterima</div>
+                        <div class="funnel-segment" style="width: 100%; background-color: #118AB2;">100 Pengunjung</div>
+                        <div class="funnel-segment" style="width: 80%; background-color: #06D6A0; margin-left: auto; margin-right: auto;">50 Klik</div>
+                        <div class="funnel-segment" style="width: 60%; background-color: #FFD166; margin-left: auto; margin-right: auto;">20 Checkout</div>
+                        <div class="funnel-segment" style="width: 40%; background-color: #FF6B6B; margin-left: auto; margin-right: auto;">10 Bayar</div>
+                    </div>
+                </div>
+                
+                <!-- DIGANTI: Grafik Donat menjadi Histogram -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #EF476F;">8. Histogram (Histogram)</h3>
+                    <p class="text-gray-700 mb-4">
+                        Mirip Grafik Batang, tapi ini khusus untuk menunjukkan <strong class="font-semibold">distribusi frekuensi</strong> data. Anda bisa lihat seberapa sering data muncul dalam rentang (bins) tertentu.
+                    </p>
+                   <p class="text-gray-700 mb-4 mt-2 text-sm p-3 bg-pink-50 rounded-lg border-l-4 border-pink-400">
+                       <strong>Kasus Nyata:</strong> Melihat sebaran nilai ujian siswa. Dari grafik, kita bisa lihat bahwa kebanyakan siswa mendapat nilai di rentang 70-80.
+                   </p>
+                    <div class="small-chart-container">
+                        <canvas id="histogramChart"></canvas> <!-- ID diganti -->
+                    </div>
+                </div>
+
+                <!-- DIGANTI: Grafik Stock (Candlestick) -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #4CAF50;">9. Grafik Stock (Candlestick)</h3>
+                    <p class="text-gray-700 mb-4">
+                        Ini adalah <strong class="font-semibold">Grafik Lilin (Candlestick)</strong>. Ini menunjukkan harga Buka (Open), Tertinggi (High), Terendah (Low), dan Tutup (Close) untuk saham.
+                    </p>
+                   <p class="text-gray-700 mb-4 mt-2 text-sm p-3 bg-green-50 rounded-lg border-l-4 border-green-400">
+                       <strong>Kasus Nyata:</strong> 'Badan' lilin menunjukkan rentang Buka-Tutup. 'Sumbu' (garis tipis) menunjukkan rentang Tertinggi-Terendah. Hijau berarti harga naik (Tutup > Buka), Merah berarti harga turun (Tutup < Buka).
+                   </p>
+                    <div class="small-chart-container">
+                        <!-- Canvas tetap sama -->
+                        <canvas id="stockChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- DIGANTI: Grafik Polar menjadi Waterfall -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #6A4C93;">10. Grafik Air Terjun (Waterfall)</h3>
+                    <p class="text-gray-700 mb-4">
+                        Sangat baik untuk menunjukkan <strong class="font-semibold">total berjalan (running total)</strong> saat data ditambah (positif) dan dikurangi (negatif).
+                    </p>
+                   <p class="text-gray-700 mb-4 mt-2 text-sm p-3 bg-purple-50 rounded-lg border-l-4 border-purple-400">
+                       <strong>Kasus Nyata:</strong> Menampilkan laporan laba rugi. Mulai dari 'Pendapatan Awal', ditambah 'Penjualan' (hijau), dikurangi 'Biaya Sewa' (merah), dikurangi 'Biaya Gaji' (merah), dan berakhir di 'Laba Bersih' (total).
+                   </p>
+                    <div class="small-chart-container">
+                        <canvas id="waterfallChart"></canvas>
                     </div>
                 </div>
 
             </div>
         </section>
 
+        <!-- Footer -->
         <footer class="text-center mt-12">
             <div class="bg-white rounded-lg shadow-md p-8">
                 <h2 class="text-3xl font-bold mb-4" style="color: #073B4C;">Jangan Takut Mencoba!</h2>
@@ -300,7 +364,15 @@
 
     </div>
 
+    <!-- Script Chart.js -->
     <script>
+        // PERBAIKAN: Registrasi plugin BoxPlot secara manual
+        // Ini memperbaiki error "boxplot is not a registered controller"
+        if (typeof ChartBoxPlot !== 'undefined') {
+            Chart.register(ChartBoxPlot.BoxPlotController, ChartBoxPlot.BoxAndViolin);
+        }
+
+        // Opsi global untuk tooltip agar judulnya terbaca dengan benar
         const tooltipTitleCallback = {
             plugins: {
                 tooltip: {
@@ -310,23 +382,33 @@
                             let label = item.chart.data.labels[item.dataIndex];
                             if (Array.isArray(label)) {
                               return label.join(' ');
-                            } else {
+                            } else if (label) { // Pengecekan tambahan jika label ada
                               return label;
                             }
+                            // Fallback untuk grafik waktu (seperti stock chart)
+                            if (item.chart.config.type === 'candlestick') {
+                                const date = new Date(item.parsed.x);
+                                return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+                            }
+                            return ''; // Fallback
                         }
                     }
                 }
             }
         };
 
+        // Palet warna yang digunakan
         const chartColors = {
             blue: '#118AB2',
             green: '#06D6A0',
             yellow: '#FFD166',
             red: '#FF6B6B',
-            darkBlue: '#073B4C'
+            darkBlue: '#073B4C',
+            pink: '#EF476F',
+            purple: '#6A4C93'
         };
 
+        // 1. Bar Chart
         const barCtx = document.getElementById('barChart').getContext('2d');
         const barChart = new Chart(barCtx, {
             type: 'bar',
@@ -362,6 +444,7 @@
             }
         });
 
+        // 2. Line Chart
         const lineCtx = document.getElementById('lineChart').getContext('2d');
         const lineChart = new Chart(lineCtx, {
             type: 'line',
@@ -385,6 +468,7 @@
             }
         });
 
+        // 3. Pie Chart
         const pieCtx = document.getElementById('pieChart').getContext('2d');
         const pieChart = new Chart(pieCtx, {
             type: 'pie',
@@ -407,7 +491,8 @@
                 ...tooltipTitleCallback
             }
         });
-
+        
+        // 4. Area Chart
         const areaCtx = document.getElementById('areaChart').getContext('2d');
         const areaChart = new Chart(areaCtx, {
             type: 'line',
@@ -436,6 +521,7 @@
             }
         });
 
+        // 5. Scatter Chart
         const scatterCtx = document.getElementById('scatterChart').getContext('2d');
         const scatterChart = new Chart(scatterCtx, {
             type: 'scatter',
@@ -461,10 +547,26 @@
                         title: { display: true, text: 'Nilai Ujian' }
                     }
                 },
-                ...tooltipTitleCallback
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            // Override khusus untuk scatter
+                            title: function() { return ''; }, // Sembunyikan judul
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += `(${context.parsed.x} jam, Nilai ${context.parsed.y})`;
+                                return label;
+                            }
+                        }
+                    }
+                }
             }
         });
-
+        
+        // 6. Radar Chart
         const radarCtx = document.getElementById('radarChart').getContext('2d');
         const radarChart = new Chart(radarCtx, {
             type: 'radar',
@@ -496,9 +598,242 @@
                 ...tooltipTitleCallback
             }
         });
+
+        // 8. DIGANTI: Histogram
+        const histogramCtx = document.getElementById('histogramChart').getContext('2d');
+        const histogramChart = new Chart(histogramCtx, {
+            type: 'bar', // Tipe adalah 'bar'
+            data: {
+                labels: ['50-60', '60-70', '70-80', '80-90', '90-100'],
+                datasets: [{
+                    label: 'Frekuensi Nilai',
+                    data: [5, 12, 25, 18, 7],
+                    backgroundColor: 'rgba(239, 71, 111, 0.7)', // Warna Pink
+                    borderColor: chartColors.pink,
+                    borderWidth: 1,
+                    barPercentage: 1.0,      // Membuat batang jadi lebar
+                    categoryPercentage: 1.0  // Menghilangkan celah antar batang
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false // Histogram biasanya tidak perlu legenda
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                return `Rentang Nilai: ${context[0].label}`;
+                            },
+                            label: function(context) {
+                                return `Jumlah Siswa: ${context.parsed.y}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Rentang Nilai Ujian' },
+                        grid: {
+                            display: false,
+                        },
+                    },
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Frekuensi (Jumlah Siswa)' }
+                    }
+                }
+            }
+        });
+
+        // 9. Grafik Stock (Candlestick) - DIPERBARUI
+        const stockCtx = document.getElementById('stockChart').getContext('2d');
+        
+        // Data OHLC (Open, High, Low, Close)
+        const stockData = [
+            // Kita gunakan valueOf() untuk timestamp number, yang paling kompatibel
+            {x: new Date('2025-10-20').valueOf(), o: 102, h: 105, l: 101, c: 104}, // Naik (Hijau)
+            {x: new Date('2025-10-21').valueOf(), o: 104, h: 107, l: 103, c: 106}, // Naik (Hijau)
+            {x: new Date('2025-10-22').valueOf(), o: 106, h: 108, l: 105, c: 105}, // Turun (Merah)
+            {x: new Date('2025-10-23').valueOf(), o: 105, h: 110, l: 104, c: 109}, // Naik (Hijau)
+            {x: new Date('2025-10-24').valueOf(), o: 109, h: 110, l: 107, c: 108}  // Turun (Merah)
+        ];
+
+        const stockChart = new Chart(stockCtx, {
+            type: 'candlestick', // Tipe diubah menjadi 'candlestick'
+            data: {
+                datasets: [{
+                    label: 'Harga Saham (OHLC)',
+                    data: stockData,
+                    // Plugin akan mengatur warna berdasarkan 'color'
+                    color: {
+                        up: 'rgba(6, 214, 160, 0.8)',    // Warna saat harga naik (Hijau)
+                        down: 'rgba(255, 107, 107, 0.8)',  // Warna saat harga turun (Merah)
+                        unchanged: 'rgba(100, 100, 100, 0.8)' // Warna jika tidak berubah
+                    },
+                    borderColor: 'rgba(0,0,0,0.5)' // Warna untuk sumbu/garis
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        type: 'time', // Sumbu X adalah waktu
+                        time: {
+                            unit: 'day',
+                            displayFormats: {
+                                day: 'd MMM' // Format tanggal (mis: 20 Okt)
+                            }
+                        },
+                        // DIHAPUS: Blok adapter v3 tidak diperlukan untuk v2 bundle
+                        ticks: {
+                            source: 'data' // Hanya tampilkan label untuk data yang ada
+                        }
+                    },
+                    y: {
+                        title: { display: true, text: 'Harga Saham ($)' }
+                    }
+                },
+                plugins: {
+                    // Kita perlu override tooltip default untuk menampilkan data OHLC
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                // Tampilkan tanggal yang diformat
+                                const date = new Date(tooltipItems[0].parsed.x);
+                                return date.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' });
+                            },
+                            label: function(context) {
+                                // Tampilkan data OHLC
+                                const raw = context.raw;
+                                return [
+                                    ` Buka: ${raw.o}`,
+                                    ` Tinggi: ${raw.h}`,
+                                    ` Rendah: ${raw.l}`,
+                                    ` Tutup: ${raw.c}`
+                                ];
+                            }
+                        }
+                    },
+                    // Sembunyikan legenda default karena sudah jelas
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+
+        // 10. DIGANTI: Grafik Air Terjun (Waterfall)
+        const waterfallCtx = document.getElementById('waterfallChart').getContext('2d');
+        const waterfallChart = new Chart(waterfallCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Pendapatan Awal', 'Penjualan', 'Biaya Sewa', 'Biaya Gaji', 'Laba Bersih'],
+                datasets: [{
+                    label: 'Laporan Laba Rugi',
+                    // Data dalam format floating bar: [nilai_awal, nilai_akhir]
+                    data: [
+                        [0, 50],  // Awal
+                        [50, 80], // Penjualan (+30)
+                        [80, 70], // Biaya Sewa (-10)
+                        [70, 55], // Biaya Gaji (-15)
+                        [0, 55]   // Laba Bersih (Total)
+                    ],
+                    backgroundColor: [
+                        chartColors.blue,   // Awal
+                        chartColors.green,  // Positif
+                        chartColors.red,    // Negatif
+                        chartColors.red,    // Negatif
+                        chartColors.blue    // Total
+                    ],
+                    borderColor: 'rgba(0,0,0,0.5)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const item = context.raw;
+                                const label = context.label;
+                                if (label === 'Pendapatan Awal' || label === 'Laba Bersih') {
+                                    return `Total: ${item[1]}`;
+                                }
+                                const change = item[1] - item[0];
+                                return `Perubahan: ${change > 0 ? '+' : ''}${change}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Jumlah (dalam Juta)' }
+                    }
+                }
+            }
+        });
+
+        // 11. BARU: Grafik Box & Whisker
+        const boxPlotCtx = document.getElementById('boxPlotChart').getContext('2d');
+        const boxPlotChart = new Chart(boxPlotCtx, {
+            type: 'boxplot', // Tipe dari plugin
+            data: {
+                labels: ['Dept. A', 'Dept. B'],
+                datasets: [{
+                    label: 'Sebaran Gaji',
+                    // Plugin ini bisa menghitung statistik dari array data mentah
+                    data: [
+                        // Data Gaji Dept. A (termasuk outlier)
+                        [20, 25, 28, 30, 32, 33, 35, 38, 40, 50, 65], 
+                        // Data Gaji Dept. B
+                        [30, 35, 36, 38, 40, 41, 42, 43, 45, 48, 55]
+                    ],
+                    backgroundColor: 'rgba(7, 59, 76, 0.5)',
+                    borderColor: chartColors.darkBlue,
+                    borderWidth: 1,
+                    padding: 10,
+                    itemRadius: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            // Tooltip kustom untuk boxplot
+                            label: function(context) {
+                                const stats = context.parsed._stat;
+                                if (!stats) return;
+                                return [
+                                    ` Median: ${stats.median}`,
+                                    ` Q3: ${stats.q3}`,
+                                    ` Q1: ${stats.q1}`,
+                                    ` Max (Whisker): ${stats.max}`,
+                                    ` Min (Whisker): ${stats.min}`
+                                ];
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        title: { display: true, text: 'Gaji (dalam Juta)' }
+                    }
+                }
+            }
+        });
+
     </script>
 </body>
 </html>
-
-
-
